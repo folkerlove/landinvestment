@@ -11,10 +11,14 @@ import {
 import { CasesService } from './cases.service';
 import { CreateCaseDto } from './dto/create-case.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
+import { AuditLogsService } from '../audit-logs/audit-logs.service';
 
 @Controller('api')
 export class CasesController {
-  constructor(private readonly casesService: CasesService) {}
+  constructor(
+    private readonly casesService: CasesService,
+    private readonly auditLogsService: AuditLogsService,
+  ) {}
 
   // ─── Public ───
 
@@ -83,6 +87,13 @@ export class CasesController {
     @Headers('x-request-id') requestId: string,
   ): Promise<{ data: unknown; requestId: string }> {
     const updated = await this.casesService.update(id, dto);
+    await this.auditLogsService.log(
+      'admin',
+      'update_case',
+      'case',
+      id,
+      { changes: dto },
+    );
     return { data: updated, requestId };
   }
 }

@@ -9,6 +9,7 @@ import { ReportsModule } from './reports/reports.module';
 import { ProductsModule } from './products/products.module';
 import { StorageModule } from './storage/storage.module';
 import { ReportWorkerModule } from './reports/worker/report-worker.module';
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { ReportWorkerModule } from './reports/worker/report-worker.module';
     ProductsModule,
     StorageModule,
     ReportWorkerModule,
+    AuditLogsModule,
   ],
 })
 export class AppModule implements NestModule {
