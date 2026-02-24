@@ -4,6 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { LoggerModule } from 'nestjs-pino';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 import { HealthModule } from './health/health.module';
+import { CasesModule } from './cases/cases.module';
+import { ReportsModule } from './reports/reports.module';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -48,6 +51,9 @@ import { HealthModule } from './health/health.module';
       }),
     }),
     HealthModule,
+    CasesModule,
+    ReportsModule,
+    ProductsModule,
   ],
 })
 export class AppModule implements NestModule {
