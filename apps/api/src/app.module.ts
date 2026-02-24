@@ -10,6 +10,7 @@ import { ProductsModule } from './products/products.module';
 import { StorageModule } from './storage/storage.module';
 import { ReportWorkerModule } from './reports/worker/report-worker.module';
 import { AuditLogsModule } from './audit-logs/audit-logs.module';
+import { ResilientHttpModule } from './common/http/resilient-http.module';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { AuditLogsModule } from './audit-logs/audit-logs.module';
     StorageModule,
     ReportWorkerModule,
     AuditLogsModule,
+    ResilientHttpModule,
   ],
 })
 export class AppModule implements NestModule {
