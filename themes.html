@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디자인 테마 설정 | LandInsight</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-manager.js"></script>
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="currentColor" opacity=".15"/><path d="M7 20L14 8L21 20H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="16" r="2" fill="currentColor"/></svg>
+      LandInsight
+    </a>
+    <div class="navbar__links">
+      <a href="index.html#features">서비스 소개</a>
+      <a href="index.html#how-it-works">이용 방법</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="themes.html" class="accent">🎨 테마</a>
+      <a href="intake.html" class="btn-primary">무료 진단 시작</a>
+    </div>
+    <button class="navbar__hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobileMenu" class="navbar__mobile">
+    <a href="index.html#features">서비스 소개</a>
+    <a href="index.html#how-it-works">이용 방법</a>
+    <a href="index.html#pricing">요금제</a>
+    <a href="themes.html" style="color:var(--color-accent)">🎨 테마 변경</a>
+    <a href="intake.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 진단 시작</a>
+  </div>
+</nav>
+
+<!-- ── Themes Page ────────────────────── -->
+<section class="themes-page">
+  <div class="container">
+    <div class="section-title">
+      <h2>🎨 디자인 테마 설정</h2>
+      <p>10가지 테마 중 마음에 드는 디자인을 선택하세요. 전체 사이트에 즉시 적용됩니다.</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="theme-status">
+      <div class="theme-status__current">
+        <span style="opacity:.6">현재 테마:</span>
+        <span id="currentBadge" class="theme-status__badge">기본</span>
+      </div>
+      <div class="theme-status__actions">
+        <button id="revertBtn" onclick="handleRevert()" disabled>↩ 되돌리기</button>
+        <button class="reset-btn" onclick="handleReset()">초기화</button>
+      </div>
+    </div>
+
+    <!-- Grid: Themes + Preview -->
+    <div class="themes-layout">
+      <!-- Theme Cards -->
+      <div id="themeGrid" class="theme-grid"></div>
+
+      <!-- Live Preview -->
+      <div class="live-preview">
+        <div class="card">
+          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;">🔍 실시간 미리보기</h3>
+          <div class="live-preview__mini-hero">
+            <h4>토지 개발 가능성 리포트</h4>
+            <p>공공데이터 기반 규제·리스크 분석</p>
+            <button class="btn-primary" style="font-size:.875rem;padding:.5rem 1.5rem">진단 시작</button>
+          </div>
+          <div class="live-preview__mini-cards">
+            <div class="live-preview__mini-card">지도 분석</div>
+            <div class="live-preview__mini-card">PDF 리포트</div>
+            <div class="live-preview__mini-card">전문가 상담</div>
+          </div>
+          <div class="live-preview__price">
+            <span>Plus 요금제</span>
+            <span>₩19,900</span>
+          </div>
+          <div class="live-preview__buttons">
+            <button class="btn-primary" style="font-size:.875rem">Primary</button>
+            <button class="btn-secondary" style="font-size:.875rem">Secondary</button>
+          </div>
+          <div class="live-preview__tokens">
+            <div><div class="live-preview__token-dot" style="background:var(--color-primary)"></div><span class="live-preview__token-label">Primary</span></div>
+            <div><div class="live-preview__token-dot" style="background:var(--color-secondary)"></div><span class="live-preview__token-label">Secondary</span></div>
+            <div><div class="live-preview__token-dot" style="background:var(--color-accent)"></div><span class="live-preview__token-label">Accent</span></div>
+            <div><div class="live-preview__token-dot" style="background:var(--color-bg)"></div><span class="live-preview__token-label">BG</span></div>
+            <div><div class="live-preview__token-dot" style="background:var(--color-surface)"></div><span class="live-preview__token-label">Surface</span></div>
+            <div><div class="live-preview__token-dot" style="background:var(--color-text)"></div><span class="live-preview__token-label">Text</span></div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:1rem">
+          <a href="index.html" style="font-size:.875rem;color:var(--color-primary);text-decoration:underline">← 메인 페이지에서 확인</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div id="toast" class="toast">✓ 테마가 적용되었습니다</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>LandInsight</h3>
+        <p>토지소유주를 위한 개발 가능성 · 리스크 분석 리포트 서비스</p>
+      </div>
+      <div class="footer__col"><h4>서비스</h4><ul><li><a href="intake.html">토지 진단 신청</a></li><li><a href="index.html#pricing">요금제 안내</a></li></ul></div>
+      <div class="footer__col"><h4>고객지원</h4><ul><li>이메일 문의</li><li>전화: 02-1234-5678</li></ul></div>
+      <div class="footer__col"><h4>안내</h4><ul><li><a href="themes.html">🎨 테마 설정</a></li><li>이용약관</li></ul></div>
+    </div>
+    <div class="footer__bottom">© 2026 LandInsight. 본 서비스의 리포트는 참고용이며, 최종 인허가/법률 판단은 관할 기관 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script>
+  // ── Build theme grid ──────────────────
+  var grid = document.getElementById('themeGrid');
+  ThemeManager.THEMES.forEach(function(t) {
+    var isActive = ThemeManager.getCurrent() === t.name;
+    var el = document.createElement('button');
+    el.className = 'theme-swatch' + (isActive ? ' active' : '');
+    el.setAttribute('data-theme-name', t.name);
+    el.innerHTML =
+      '<span class="theme-swatch__preview" style="background:' + t.gradient + '"></span>' +
+      '<div class="theme-swatch__info">' +
+        '<h3>' + t.label + (isActive ? '<span class="theme-swatch__active-badge">적용 중</span>' : '') + '</h3>' +
+        '<p>' + t.desc + '</p>' +
+      '</div>';
+    el.addEventListener('click', function() { handleApply(t.name); });
+    grid.appendChild(el);
+  });
+
+  // ── Actions ───────────────────────────
+  function handleApply(name) {
+    ThemeManager.apply(name);
+    updateUI();
+    showToast();
+  }
+
+  function handleRevert() {
+    ThemeManager.revert();
+    updateUI();
+  }
+
+  function handleReset() {
+    ThemeManager.reset();
+    updateUI();
+  }
+
+  function updateUI() {
+    var current = ThemeManager.getCurrent();
+    var info = ThemeManager.THEMES.find(function(t) { return t.name === current; });
+
+    // Badge
+    document.getElementById('currentBadge').textContent = info ? info.label : current;
+
+    // Revert button
+    document.getElementById('revertBtn').disabled = ThemeManager.getHistory().length === 0;
+
+    // Swatches
+    document.querySelectorAll('.theme-swatch').forEach(function(el) {
+      var name = el.getAttribute('data-theme-name');
+      var isActive = name === current;
+      el.className = 'theme-swatch' + (isActive ? ' active' : '');
+      var h3 = el.querySelector('h3');
+      var themeInfo = ThemeManager.THEMES.find(function(t) { return t.name === name; });
+      h3.innerHTML = themeInfo.label + (isActive ? '<span class="theme-swatch__active-badge">적용 중</span>' : '');
+    });
+  }
+
+  function showToast() {
+    var toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 1500);
+  }
+
+  // Init UI
+  updateUI();
+</script>
+</body>
+</html>

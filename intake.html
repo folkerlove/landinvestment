@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 토지 진단 신청 | LandInsight</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-manager.js"></script>
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="currentColor" opacity=".15"/><path d="M7 20L14 8L21 20H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="16" r="2" fill="currentColor"/></svg>
+      LandInsight
+    </a>
+    <div class="navbar__links">
+      <a href="index.html#features">서비스 소개</a>
+      <a href="index.html#how-it-works">이용 방법</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="themes.html" class="accent">🎨 테마</a>
+      <a href="intake.html" class="btn-primary">무료 진단 시작</a>
+    </div>
+    <button class="navbar__hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobileMenu" class="navbar__mobile">
+    <a href="index.html#features">서비스 소개</a>
+    <a href="index.html#how-it-works">이용 방법</a>
+    <a href="index.html#pricing">요금제</a>
+    <a href="themes.html" style="color:var(--color-accent)">🎨 테마 변경</a>
+    <a href="intake.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 진단 시작</a>
+  </div>
+</nav>
+
+<!-- ── Intake Form ────────────────────── -->
+<section class="intake-page">
+  <div class="container" style="max-width:680px">
+    <h1>내 토지 진단 신청</h1>
+    <p>아래 정보를 입력하면 규제/리스크 요약 리포트를 받으실 수 있습니다.</p>
+
+    <div id="formAlert" class="form-alert" style="display:none"></div>
+    <div id="formSuccess" class="form-success" style="display:none">
+      <h2>✅ 접수가 완료되었습니다!</h2>
+      <p style="opacity:.6;margin:.75rem 0 1.5rem">리포트가 준비되면 안내드리겠습니다.</p>
+      <a href="index.html" class="btn-primary" style="font-size:.875rem;padding:.625rem 1.5rem">홈으로 돌아가기</a>
+    </div>
+
+    <form id="intakeForm">
+      <!-- 연락처 정보 -->
+      <fieldset class="form-section">
+        <legend>연락처 정보</legend>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactName">이름 *</label>
+            <input type="text" id="contactName" name="contactName" required>
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">전화번호 *</label>
+            <input type="tel" id="contactPhone" name="contactPhone" placeholder="010-1234-5678" required>
+          </div>
+          <div class="form-group full">
+            <label for="contactEmail">이메일 (선택)</label>
+            <input type="email" id="contactEmail" name="contactEmail">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 소유자 정보 -->
+      <fieldset class="form-section">
+        <legend>소유자 정보</legend>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ownerType">소유자 유형 *</label>
+            <select id="ownerType" name="ownerType">
+              <option value="individual">개인</option>
+              <option value="corporation">법인</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="purpose">목적 *</label>
+            <select id="purpose" name="purpose">
+              <option value="lease">임대</option>
+              <option value="sale">매각</option>
+              <option value="self_development">자체개발</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 대상지 정보 -->
+      <fieldset class="form-section">
+        <legend>대상지 정보</legend>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="addressText">주소/지번 *</label>
+            <input type="text" id="addressText" name="addressText" placeholder="예: 서울특별시 강남구 역삼동 123-45" required>
+          </div>
+          <div class="form-group full">
+            <label for="pnu">PNU 코드 (선택)</label>
+            <input type="text" id="pnu" name="pnu">
+          </div>
+          <div class="form-group full">
+            <div class="map-stub">📍 지도 연동 예정 — 주소 입력 시 자동 위치 표시</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-footer">
+        <p>※ 본 서비스는 참고용이며, 최종 판단은 관할 기관 확인이 필요합니다.</p>
+        <button type="submit" id="submitBtn" class="btn-primary" style="font-size:1rem;padding:.75rem 2rem">
+          진단 신청하기
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand"><h3>LandInsight</h3><p>토지소유주를 위한 개발 가능성 · 리스크 분석 리포트 서비스</p></div>
+      <div class="footer__col"><h4>서비스</h4><ul><li><a href="intake.html">토지 진단 신청</a></li><li><a href="index.html#pricing">요금제 안내</a></li></ul></div>
+      <div class="footer__col"><h4>고객지원</h4><ul><li>이메일 문의</li><li>전화: 02-1234-5678</li></ul></div>
+      <div class="footer__col"><h4>안내</h4><ul><li><a href="themes.html">🎨 테마 설정</a></li><li>이용약관</li></ul></div>
+    </div>
+    <div class="footer__bottom">© 2026 LandInsight. 본 서비스의 리포트는 참고용이며, 최종 인허가/법률 판단은 관할 기관 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script>
+  var API_BASE = ''; // Set to your API URL for production, e.g., 'https://api.landinsight.kr'
+
+  document.getElementById('intakeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var alert = document.getElementById('formAlert');
+    alert.style.display = 'none';
+
+    var name = document.getElementById('contactName').value.trim();
+    var phone = document.getElementById('contactPhone').value.trim();
+    var address = document.getElementById('addressText').value.trim();
+
+    if (!name) { showAlert('이름을 입력해주세요'); return; }
+    if (!phone) { showAlert('전화번호를 입력해주세요'); return; }
+    if (!address) { showAlert('주소를 입력해주세요'); return; }
+
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = '접수 중...';
+    btn.disabled = true;
+
+    var payload = {
+      contactName: name,
+      contactPhone: phone,
+      contactEmail: document.getElementById('contactEmail').value.trim(),
+      ownerType: document.getElementById('ownerType').value,
+      purpose: document.getElementById('purpose').value,
+      addressText: address,
+      pnu: document.getElementById('pnu').value.trim() || undefined
+    };
+
+    // If API_BASE is set, send to backend
+    if (API_BASE) {
+      fetch(API_BASE + '/api/public/cases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('서버 오류가 발생했습니다');
+        return res.json();
+      })
+      .then(function() {
+        showSuccess();
+      })
+      .catch(function(err) {
+        showAlert(err.message);
+        btn.textContent = '진단 신청하기';
+        btn.disabled = false;
+      });
+    } else {
+      // Demo mode — no backend
+      setTimeout(function() {
+        showSuccess();
+      }, 800);
+    }
+  });
+
+  function showAlert(msg) {
+    var el = document.getElementById('formAlert');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function showSuccess() {
+    document.getElementById('intakeForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
