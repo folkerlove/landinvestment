@@ -10,6 +10,7 @@ import {
 import { Response } from 'express';
 import { ReportsService } from './reports.service';
 import { ReportQueueService } from './report-queue.service';
+import { StorageService } from '../storage/storage.service';
 import { PinoLogger, InjectPinoLogger } from 'nestjs-pino';
 
 @Controller('api')
@@ -17,6 +18,7 @@ export class ReportsController {
   constructor(
     private readonly reportsService: ReportsService,
     private readonly reportQueueService: ReportQueueService,
+    private readonly storageService: StorageService,
     @InjectPinoLogger(ReportsController.name)
     private readonly logger: PinoLogger,
   ) {}
@@ -52,15 +54,15 @@ export class ReportsController {
       'Report downloaded',
     );
 
-    // In production, this would serve from S3 via presigned URL
-    // For now, send a placeholder response
+    // Serve file from storage
+    const pdfBuffer = await this.storageService.read(report.pdfStorageKey);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
       `attachment; filename="report-${report.caseId}-v${report.version}.pdf"`,
     );
     res.setHeader('x-request-id', requestId);
-    res.send(Buffer.from('PDF placeholder'));
+    res.send(pdfBuffer);
   }
 
   // Admin: re-generate report
