@@ -2,18 +2,223 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   Theme Token System — CSS Custom Properties
+   ============================================ */
+
+/* Default Theme (fallback) */
 :root {
-  --foreground-rgb: 15, 23, 42;
-  --background-rgb: 255, 255, 255;
+  --color-primary: #4A90D9;
+  --color-secondary: #3DB390;
+  --color-bg: #FDFBF7;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-accent: #E8692D;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --font-heading: 'Pretendard Variable', 'Inter', sans-serif;
+  --font-body: 'Pretendard Variable', 'Inter', sans-serif;
+  --transition-speed: 0.3s;
 }
 
+/* Smooth transition for theme switching */
+*,
+*::before,
+*::after {
+  transition:
+    color var(--transition-speed) ease,
+    background-color var(--transition-speed) ease,
+    border-color var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease;
+}
+
+/* ── Organic ─────────────────────────────── */
+:root[data-theme="organic"] {
+  --color-primary: #6B7B5E;
+  --color-secondary: #D4A5A5;
+  --color-bg: #F5F0E8;
+  --color-surface: #FDFAF5;
+  --color-text: #3D3229;
+  --color-accent: #C4856A;
+  --radius: 20px;
+  --shadow: 0 4px 16px rgba(61, 50, 41, 0.06);
+  --font-heading: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Dopamine ────────────────────────────── */
+:root[data-theme="dopamine"] {
+  --color-primary: #FF6B35;
+  --color-secondary: #BFFF00;
+  --color-bg: #0D1B2A;
+  --color-surface: #142236;
+  --color-text: #FAFAFA;
+  --color-accent: #FF2D6B;
+  --radius: 8px;
+  --shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Frost ───────────────────────────────── */
+:root[data-theme="frost"] {
+  --color-primary: #4ECDC4;
+  --color-secondary: #9B89B3;
+  --color-bg: #1A1A2E;
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-text: #E8E8E8;
+  --color-accent: #4ECDC4;
+  --radius: 16px;
+  --shadow: 6px 6px 12px rgba(0, 0, 0, 0.4), -6px -6px 12px rgba(60, 60, 80, 0.15);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Clubroom ────────────────────────────── */
+:root[data-theme="clubroom"] {
+  --color-primary: #C9A96E;
+  --color-secondary: #A68B4B;
+  --color-bg: #0A0A0A;
+  --color-surface: #161616;
+  --color-text: #F0EDE5;
+  --color-accent: #C9A96E;
+  --radius: 4px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Motion ──────────────────────────────── */
+:root[data-theme="motion"] {
+  --color-primary: #4A90D9;
+  --color-secondary: #3DB390;
+  --color-bg: #FDFBF7;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-accent: #E8692D;
+  --radius: 12px;
+  --shadow: 0 12px 24px rgba(74, 144, 217, 0.15);
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Midnight Neon ──────────────────────── */
+:root[data-theme="midnight-neon"] {
+  --color-primary: #B347EA;
+  --color-secondary: #FF2D95;
+  --color-bg: #0B0B1A;
+  --color-surface: #151530;
+  --color-text: #E8E0F0;
+  --color-accent: #00F5D4;
+  --radius: 6px;
+  --shadow: 0 0 24px rgba(179, 71, 234, 0.25);
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Sunset Warm ────────────────────────── */
+:root[data-theme="sunset-warm"] {
+  --color-primary: #E07A5F;
+  --color-secondary: #F2CC8F;
+  --color-bg: #FFF8F0;
+  --color-surface: #FFFFFF;
+  --color-text: #3D2C2C;
+  --color-accent: #E07A5F;
+  --radius: 16px;
+  --shadow: 0 4px 14px rgba(224, 122, 95, 0.1);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Ocean Breeze ───────────────────────── */
+:root[data-theme="ocean-breeze"] {
+  --color-primary: #0077B6;
+  --color-secondary: #48CAE4;
+  --color-bg: #F0F8FF;
+  --color-surface: #FFFFFF;
+  --color-text: #1B2A3D;
+  --color-accent: #00B4D8;
+  --radius: 14px;
+  --shadow: 0 4px 12px rgba(0, 119, 182, 0.08);
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ── Monochrome ─────────────────────────── */
+:root[data-theme="monochrome"] {
+  --color-primary: #111111;
+  --color-secondary: #666666;
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-text: #111111;
+  --color-accent: #333333;
+  --radius: 2px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --font-heading: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* ============================================
+   Global Styles using Theme Tokens
+   ============================================ */
+
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
-  font-family:
-    'Pretendard Variable',
-    -apple-system,
-    BlinkMacSystemFont,
-    system-ui,
-    sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Utility: theme-aware button */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* Card */
+.theme-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
 }
