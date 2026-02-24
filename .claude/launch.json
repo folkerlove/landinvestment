@@ -12,6 +12,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "-p", "3000", "apps/web"],
       "port": 3000
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/.bin/next", "--help"],
+      "port": 5000
     }
   ]
 }
