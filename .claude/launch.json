@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/api/node_modules/.bin/../@nestjs/cli/bin/nest.js", "start", "--watch", "--path", "apps/api/tsconfig.json"],
+      "port": 4000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "-p", "3000", "apps/web"],
+      "port": 3000
+    }
+  ]
+}
