@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>토지 개발 가능성 리포트 | LandInsight</title>
-  <meta name="description" content="주소/지번만 입력하면 규제/리스크 요약과 다음 액션이 포함된 PDF 리포트를 받을 수 있습니다.">
+  <meta name="description" content="지도에서 필지를 선택하면 공공데이터 기반 규제/리스크 분석 리포트를 무료로 받을 수 있습니다.">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
   <script src="js/theme-manager.js"></script>
 </head>
 <body>
@@ -20,9 +21,10 @@
     <div class="navbar__links">
       <a href="#features">서비스 소개</a>
       <a href="#how-it-works">이용 방법</a>
-      <a href="#pricing">요금제</a>
-      <a href="themes.html" class="accent">🎨 테마</a>
-      <a href="intake.html" class="btn-primary">무료 진단 시작</a>
+      <a href="report.html?demo=true">리포트 예시</a>
+      <a href="feasibility.html?demo=true">타당성 분석</a>
+      <a href="themes.html">테마</a>
+      <a href="select.html" class="btn-primary">무료 분석 시작</a>
     </div>
     <button class="navbar__hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="메뉴">
       <span></span><span></span><span></span>
@@ -31,9 +33,10 @@
   <div id="mobileMenu" class="navbar__mobile">
     <a href="#features">서비스 소개</a>
     <a href="#how-it-works">이용 방법</a>
-    <a href="#pricing">요금제</a>
-    <a href="themes.html" style="color:var(--color-accent)">🎨 테마 변경</a>
-    <a href="intake.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 진단 시작</a>
+    <a href="report.html?demo=true">리포트 예시</a>
+    <a href="feasibility.html?demo=true">타당성 분석</a>
+    <a href="themes.html">테마 변경</a>
+    <a href="select.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 분석 시작</a>
   </div>
 </nav>
 
@@ -44,9 +47,9 @@
   <div class="hero__content">
     <span class="hero__badge">토지 개발 가능성 진단 서비스</span>
     <h1 class="hero__title">내 토지, <em>개발 가능성</em>을<br>지금 바로 확인하세요</h1>
-    <p class="hero__desc">주소·지번만 입력하면 공공데이터 기반 규제/리스크 요약과<br>다음 액션이 포함된 전문 리포트를 받을 수 있습니다.</p>
+    <p class="hero__desc">지도에서 필지를 선택하면 공공데이터 기반 규제/리스크 분석과<br>다차원 개발 타당성 리포트를 무료로 받을 수 있습니다.</p>
     <div class="hero__buttons">
-      <a href="intake.html" class="btn-primary">무료 진단 시작하기 →</a>
+      <a href="select.html" class="btn-primary">무료 분석 시작하기 →</a>
       <a href="#how-it-works" class="btn-secondary">이용 방법 보기</a>
     </div>
     <p class="hero__disclaimer">※ 본 서비스는 참고용이며, 최종 인허가/법률 판단은 관할 기관 확인이 필요합니다.</p>
@@ -58,18 +61,18 @@
   <div class="container">
     <div class="section-title">
       <h2>왜 <em>LandInsight</em>인가요?</h2>
-      <p>복잡한 토지 규제를 한눈에, 전문가 수준의 분석을 합리적인 비용으로</p>
+      <p>복잡한 토지 규제를 한눈에, 전문가 수준의 분석을 무료로</p>
     </div>
     <div class="features__grid">
       <div class="card feature-card">
         <svg class="feature-card__icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="currentColor" opacity=".12"/><path d="M12 28L18 25L22 28L28 24V12L22 16L18 12L12 16V28Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <h3>지도 기반 확인</h3>
-        <p>대상지를 지도에서 직접 확인하고 주변 환경까지 한눈에 파악</p>
+        <h3>지도 기반 선택</h3>
+        <p>지도에서 필지를 클릭하거나 자유곡선으로 대상 영역을 직접 지정</p>
       </div>
       <div class="card feature-card">
         <svg class="feature-card__icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="currentColor" opacity=".12"/><rect x="12" y="10" width="16" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="16" x2="24" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="16" y1="20" x2="22" y2="20" stroke="currentColor" stroke-width="1.5"/><line x1="16" y1="24" x2="20" y2="24" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>PDF 리포트</h3>
-        <p>규제 체크리스트, 리스크 요약, 다음 액션이 포함된 전문 리포트</p>
+        <h3>다차원 리포트</h3>
+        <p>규제, 입지, 경제성, 환경, 정비사업까지 포함된 전문 분석 리포트</p>
       </div>
       <div class="card feature-card">
         <svg class="feature-card__icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="currentColor" opacity=".12"/><path d="M20 10L28 14V20C28 25 24 29 20 30C16 29 12 25 12 20V14L20 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 20L19 23L24 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -78,8 +81,8 @@
       </div>
       <div class="card feature-card">
         <svg class="feature-card__icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="currentColor" opacity=".12"/><circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M20 16V20L23 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>빠른 결과</h3>
-        <p>접수 후 빠르게 자동 분석, 전문가 검토까지 3영업일 이내</p>
+        <h3>즉시 확인</h3>
+        <p>대상지 선택 후 즉시 자동 분석, 브라우저에서 바로 리포트 확인</p>
       </div>
     </div>
   </div>
@@ -95,18 +98,18 @@
     <div class="steps">
       <div class="step">
         <div class="step__num">01</div>
-        <h3>정보 입력</h3>
-        <p>토지 주소·지번, 소유자 유형, 개발 목적 등 기본 정보를 입력합니다.</p>
+        <h3>대상지 선택</h3>
+        <p>지도에서 필지를 클릭하거나 자유곡선으로 대상 영역을 지정합니다.</p>
       </div>
       <div class="step">
         <div class="step__num">02</div>
         <h3>자동 분석</h3>
-        <p>공공데이터를 조회하여 용도지역, 규제, 리스크를 자동으로 분석합니다.</p>
+        <p>공공데이터 기반으로 규제, 입지, 경제성, 환경을 자동으로 분석합니다.</p>
       </div>
       <div class="step">
         <div class="step__num">03</div>
-        <h3>리포트 수령</h3>
-        <p>규제 체크리스트와 다음 액션이 포함된 PDF 리포트를 받아보세요.</p>
+        <h3>리포트 확인</h3>
+        <p>다차원 분석 리포트를 바로 확인하고 PDF로 저장하세요.</p>
       </div>
     </div>
   </div>
@@ -146,41 +149,28 @@
   </div>
 </section>
 
-<!-- ── Pricing ────────────────────────── -->
+<!-- ── Free Analysis CTA (replaces pricing) ── -->
 <section id="pricing" class="pricing">
   <div class="container">
     <div class="section-title">
-      <h2>합리적인 요금제</h2>
-      <p>필요에 맞는 리포트를 선택하세요</p>
+      <h2>지금은 무료입니다</h2>
+      <p>테스트 기간 동안 모든 분석 기능을 무료로 이용하세요</p>
     </div>
-    <div class="pricing__grid">
-      <div class="card pricing-card">
-        <h3>Basic</h3>
-        <p class="pricing-card__desc">기본 규제 확인</p>
-        <div class="pricing-card__price"><strong>₩9,900</strong><span> / 건</span></div>
-        <ul class="pricing-card__features">
-          <li>용도지역 확인</li><li>기본 규제 체크</li><li>지도 위치 표시</li><li>PDF 리포트</li>
-        </ul>
-        <a href="intake.html" class="btn-secondary" style="text-align:center">시작하기</a>
-      </div>
+    <div class="pricing__grid" style="max-width:480px;margin:0 auto;">
       <div class="card pricing-card pricing-card--popular">
-        <span class="pricing-card__badge">인기</span>
-        <h3>Plus</h3>
-        <p class="pricing-card__desc">심층 분석 리포트</p>
-        <div class="pricing-card__price"><strong>₩19,900</strong><span> / 건</span></div>
+        <span class="pricing-card__badge">테스트 기간</span>
+        <h3>무료 분석</h3>
+        <p class="pricing-card__desc">전체 기능 무제한 이용</p>
+        <div class="pricing-card__price"><strong>₩0</strong><span> / 무료</span></div>
         <ul class="pricing-card__features">
-          <li>Basic 전체 포함</li><li>개발행위허가 분석</li><li>주변 개발 동향</li><li>전문가 코멘트</li><li>우선 처리</li>
+          <li>지도 기반 대상지 선택</li>
+          <li>다차원 규제/리스크 분석</li>
+          <li>사업별 타당성 분석</li>
+          <li>정비사업 동향 분석</li>
+          <li>PDF 리포트 저장</li>
+          <li>무제한 분석 횟수</li>
         </ul>
-        <a href="intake.html" class="btn-primary" style="text-align:center">시작하기</a>
-      </div>
-      <div class="card pricing-card">
-        <h3>Pro</h3>
-        <p class="pricing-card__desc">전문가 상담 포함</p>
-        <div class="pricing-card__price"><strong>₩29,900</strong><span> / 건</span></div>
-        <ul class="pricing-card__features">
-          <li>Plus 전체 포함</li><li>1:1 전문가 상담</li><li>맞춤 개발 전략</li><li>투자 수익 시뮬레이션</li><li>ROI 분석</li>
-        </ul>
-        <a href="intake.html" class="btn-secondary" style="text-align:center">시작하기</a>
+        <a href="select.html" class="btn-primary" style="text-align:center">무료 분석 시작하기</a>
       </div>
     </div>
   </div>
@@ -190,13 +180,13 @@
 <section class="cta">
   <div class="container">
     <h2>지금 바로 시작하세요</h2>
-    <p>30초 만에 접수 완료 · 3영업일 이내 리포트 수령 · 100% 환불 보장</p>
-    <a href="intake.html" class="btn-primary" style="padding:1rem 3rem;font-size:1.125rem">무료 진단 시작하기 →</a>
+    <p>지도에서 대상지를 선택하면 즉시 분석이 시작됩니다</p>
+    <a href="select.html" class="btn-primary" style="padding:1rem 3rem;font-size:1.125rem">무료 분석 시작하기 →</a>
     <div class="cta__trust">
       <span>🔒 SSL 보안</span>
       <span>📋 공공데이터 기반</span>
-      <span>💳 안전한 결제</span>
-      <span>📞 전문 상담</span>
+      <span>🗺️ 지도 기반 선택</span>
+      <span>📊 즉시 분석</span>
     </div>
   </div>
 </section>
@@ -211,7 +201,7 @@
       </div>
       <div class="footer__col">
         <h4>서비스</h4>
-        <ul><li><a href="intake.html">토지 진단 신청</a></li><li><a href="#pricing">요금제 안내</a></li><li><a href="#how-it-works">이용 방법</a></li></ul>
+        <ul><li><a href="select.html">대상지 선택</a></li><li><a href="report.html?demo=true">리포트 예시</a></li><li><a href="feasibility.html?demo=true">타당성 분석</a></li></ul>
       </div>
       <div class="footer__col">
         <h4>고객지원</h4>
@@ -219,7 +209,7 @@
       </div>
       <div class="footer__col">
         <h4>안내</h4>
-        <ul><li><a href="themes.html">🎨 테마 설정</a></li><li>이용약관</li><li>개인정보 처리방침</li></ul>
+        <ul><li><a href="themes.html">테마 설정</a></li><li>이용약관</li><li>개인정보 처리방침</li></ul>
       </div>
     </div>
     <div class="footer__bottom">

@@ -14,6 +14,10 @@ out/
 .env.local
 .env.production
 
+# API Keys (config.js에 키가 포함되므로 커밋 금지)
+js/config.js
+site/js/config.js
+
 # IDE
 .vscode/
 .idea/

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>디자인 테마 설정 | LandInsight</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
   <script src="js/theme-manager.js"></script>
 </head>
 <body>
@@ -19,9 +20,10 @@
     <div class="navbar__links">
       <a href="index.html#features">서비스 소개</a>
       <a href="index.html#how-it-works">이용 방법</a>
-      <a href="index.html#pricing">요금제</a>
-      <a href="themes.html" class="accent">🎨 테마</a>
-      <a href="intake.html" class="btn-primary">무료 진단 시작</a>
+      <a href="report.html?demo=true">리포트 예시</a>
+      <a href="feasibility.html?demo=true">타당성 분석</a>
+      <a href="themes.html">테마</a>
+      <a href="select.html" class="btn-primary">무료 분석 시작</a>
     </div>
     <button class="navbar__hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="메뉴">
       <span></span><span></span><span></span>
@@ -30,9 +32,10 @@
   <div id="mobileMenu" class="navbar__mobile">
     <a href="index.html#features">서비스 소개</a>
     <a href="index.html#how-it-works">이용 방법</a>
-    <a href="index.html#pricing">요금제</a>
-    <a href="themes.html" style="color:var(--color-accent)">🎨 테마 변경</a>
-    <a href="intake.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 진단 시작</a>
+    <a href="report.html?demo=true">리포트 예시</a>
+    <a href="feasibility.html?demo=true">타당성 분석</a>
+    <a href="themes.html">테마 변경</a>
+    <a href="select.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 분석 시작</a>
   </div>
 </nav>
 
@@ -111,7 +114,7 @@
         <h3>LandInsight</h3>
         <p>토지소유주를 위한 개발 가능성 · 리스크 분석 리포트 서비스</p>
       </div>
-      <div class="footer__col"><h4>서비스</h4><ul><li><a href="intake.html">토지 진단 신청</a></li><li><a href="index.html#pricing">요금제 안내</a></li></ul></div>
+      <div class="footer__col"><h4>서비스</h4><ul><li><a href="select.html">대상지 선택</a></li><li><a href="report.html?demo=true">리포트 예시</a></li></ul></div>
       <div class="footer__col"><h4>고객지원</h4><ul><li>이메일 문의</li><li>전화: 02-1234-5678</li></ul></div>
       <div class="footer__col"><h4>안내</h4><ul><li><a href="themes.html">🎨 테마 설정</a></li><li>이용약관</li></ul></div>
     </div>

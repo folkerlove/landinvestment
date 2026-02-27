@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>내 토지 진단 신청 | LandInsight</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
   <script src="js/theme-manager.js"></script>
 </head>
 <body>
@@ -20,7 +21,9 @@
       <a href="index.html#features">서비스 소개</a>
       <a href="index.html#how-it-works">이용 방법</a>
       <a href="index.html#pricing">요금제</a>
-      <a href="themes.html" class="accent">🎨 테마</a>
+      <a href="report.html?demo=true">리포트 예시</a>
+      <a href="feasibility.html?demo=true" class="accent">타당성 분석</a>
+      <a href="themes.html">테마</a>
       <a href="intake.html" class="btn-primary">무료 진단 시작</a>
     </div>
     <button class="navbar__hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="메뉴">
@@ -31,7 +34,9 @@
     <a href="index.html#features">서비스 소개</a>
     <a href="index.html#how-it-works">이용 방법</a>
     <a href="index.html#pricing">요금제</a>
-    <a href="themes.html" style="color:var(--color-accent)">🎨 테마 변경</a>
+    <a href="report.html?demo=true">리포트 예시</a>
+    <a href="feasibility.html?demo=true">타당성 분석</a>
+    <a href="themes.html">테마 변경</a>
     <a href="intake.html" class="btn-primary" style="text-align:center;margin-top:.5rem">무료 진단 시작</a>
   </div>
 </nav>
@@ -44,9 +49,12 @@
 
     <div id="formAlert" class="form-alert" style="display:none"></div>
     <div id="formSuccess" class="form-success" style="display:none">
-      <h2>✅ 접수가 완료되었습니다!</h2>
-      <p style="opacity:.6;margin:.75rem 0 1.5rem">리포트가 준비되면 안내드리겠습니다.</p>
-      <a href="index.html" class="btn-primary" style="font-size:.875rem;padding:.625rem 1.5rem">홈으로 돌아가기</a>
+      <h2>접수가 완료되었습니다!</h2>
+      <p style="opacity:.6;margin:.75rem 0 1.5rem">샘플 리포트를 먼저 확인해보세요.</p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+        <a href="report.html?demo=true" class="btn-primary" style="font-size:.875rem;padding:.625rem 1.5rem">리포트 예시 보기</a>
+        <a href="index.html" class="btn-secondary" style="font-size:.875rem;padding:.625rem 1.5rem">홈으로 돌아가기</a>
+      </div>
     </div>
 
     <form id="intakeForm">

@@ -16,7 +16,7 @@
     {
       "name": "site",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["node_modules/.bin/next", "--help"],
+      "runtimeArgs": ["node_modules/serve/build/main.js", ".", "-l", "5000", "--no-clipboard"],
       "port": 5000
     }
   ]

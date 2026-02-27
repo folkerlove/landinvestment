@@ -1,0 +1,186 @@
+/* ============================================================
+   analysis.css  --  Full-page analysis progress animation
+   Clean, centered, professional layout
+   ============================================================ */
+
+.analysis-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg, #f5f7fa);
+  padding: 2rem;
+}
+
+.analysis-page__container {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+.analysis-page__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text, #1a202c);
+}
+
+.analysis-page__logo svg {
+  flex-shrink: 0;
+}
+
+.analysis-page__site {
+  background: var(--card, #fff);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border, #e2e8f0);
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text, #1a202c);
+}
+
+.analysis-page__site-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.analysis-page__site-row span {
+  color: var(--text-muted, #718096);
+}
+
+.analysis-page__site-row strong {
+  color: var(--text, #1a202c);
+  font-weight: 600;
+}
+
+.analysis-page__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.analysis-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.analysis-step--active {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--accent, #3182ce);
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.analysis-step--done {
+  opacity: 0.6;
+  transform: translateY(0);
+}
+
+.analysis-step__icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.analysis-step__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--border, #e2e8f0);
+  border-top-color: var(--accent, #3182ce);
+  border-radius: 50%;
+  animation: analysis-spin 0.7s linear infinite;
+}
+
+@keyframes analysis-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analysis-step__check {
+  color: #2F855A;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.analysis-step__label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text, #1a202c);
+}
+
+.analysis-page__progress {
+  height: 4px;
+  background: var(--border, #e2e8f0);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 1.5rem 0 1rem;
+}
+
+.analysis-page__progress-bar {
+  height: 100%;
+  background: var(--accent, #3182ce);
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.analysis-page__current {
+  font-size: 0.9rem;
+  color: var(--text-muted, #718096);
+  margin-bottom: 2rem;
+}
+
+.analysis-page__disclaimer {
+  font-size: 0.75rem;
+  color: var(--text-muted, #a0aec0);
+  margin-top: 2rem;
+  line-height: 1.5;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 480px) {
+  .analysis-page {
+    padding: 1rem;
+  }
+
+  .analysis-page__container {
+    max-width: 100%;
+  }
+
+  .analysis-page__site {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .analysis-step {
+    padding: 0.7rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .analysis-step__label {
+    font-size: 0.88rem;
+  }
+}

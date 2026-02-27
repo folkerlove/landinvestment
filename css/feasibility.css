@@ -1,0 +1,1582 @@
+/* ============================================
+   feasibility.css — Multi-Parcel Project Feasibility Analysis
+   Professional A4-printable report styles for Korean land development
+   Matches EXACT class names from feasibility-renderer.js
+   Works WITH the existing theme system (styles.css)
+   ============================================ */
+
+/* ============================================
+   0. CSS Custom Properties (with fallbacks)
+   ============================================ */
+:root {
+  --feas-bg: var(--bg, #f7fafc);
+  --feas-card: var(--card, #ffffff);
+  --feas-text: var(--text, #1a202c);
+  --feas-text-muted: var(--text-muted, #718096);
+  --feas-accent: var(--accent, #3182ce);
+  --feas-border: var(--border, #e2e8f0);
+  --feas-radius: 10px;
+  --feas-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --feas-transition: 0.2s ease;
+}
+
+/* ============================================
+   1. Page Container (.feas-container)
+   ============================================ */
+.feas-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================
+   2. Header (.feas-header)
+   Site overview header with accent top border
+   ============================================ */
+.feas-header {
+  background: var(--feas-card);
+  border-radius: var(--feas-radius);
+  box-shadow: var(--feas-shadow);
+  padding: 2rem;
+  border-top: 4px solid var(--feas-accent);
+}
+
+.feas-header__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--feas-text);
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+
+.feas-header__subtitle {
+  font-size: 0.8125rem;
+  color: var(--feas-text-muted);
+  opacity: 0.55;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.feas-header__meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.feas-header__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border: 1px solid var(--feas-border);
+}
+
+.feas-header__meta-key {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--feas-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feas-header__meta-val {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--feas-text);
+}
+
+/* ============================================
+   3. Generic Section (.feas-section)
+   White card with padding, border-radius, shadow
+   ============================================ */
+.feas-section {
+  background: var(--feas-card);
+  border-radius: var(--feas-radius);
+  box-shadow: var(--feas-shadow);
+  padding: 2rem;
+}
+
+.feas-section__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  padding-left: 0.875rem;
+  margin: 0 0 0.375rem;
+  border-left: 4px solid var(--feas-accent);
+  line-height: 1.4;
+}
+
+.feas-section__desc {
+  font-size: 0.85rem;
+  color: var(--feas-text-muted);
+  opacity: 0.65;
+  padding-left: 0.875rem;
+  margin: 0 0 1.5rem;
+  border-left: 4px solid transparent;
+  line-height: 1.6;
+}
+
+/* ============================================
+   4. Parcels Table (.feas-parcels)
+   ============================================ */
+.feas-parcels {
+  /* inherits .feas-section via HTML or compose */
+}
+
+.feas-parcels__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: calc(var(--feas-radius) - 2px);
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   5. Table (.feas-table)
+   Full-width table — clean design
+   ============================================ */
+.feas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.feas-table thead th {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--feas-accent);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.feas-table thead th:first-child {
+  border-radius: calc(var(--feas-radius) - 2px) 0 0 0;
+}
+
+.feas-table thead th:last-child {
+  border-radius: 0 calc(var(--feas-radius) - 2px) 0 0;
+}
+
+.feas-table tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--feas-border);
+  vertical-align: middle;
+  color: var(--feas-text);
+}
+
+.feas-table tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.feas-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.feas-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.feas-table tfoot td {
+  padding: 0.75rem 0.85rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  background: var(--feas-bg);
+  border-top: 2px solid var(--feas-border);
+}
+
+.feas-table tfoot td:first-child {
+  border-radius: 0 0 0 calc(var(--feas-radius) - 2px);
+}
+
+.feas-table tfoot td:last-child {
+  border-radius: 0 0 calc(var(--feas-radius) - 2px) 0;
+}
+
+/* ============================================
+   6. Overview Cards (.feas-overview)
+   ============================================ */
+.feas-overview {
+  /* inherits .feas-section via HTML */
+}
+
+.feas-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.feas-overview__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--feas-border);
+  border-radius: var(--feas-radius);
+  background: var(--feas-card);
+  transition: box-shadow var(--feas-transition), border-color var(--feas-transition);
+  cursor: default;
+}
+
+.feas-overview__card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feas-overview__card--recommended {
+  border-color: #2F855A;
+  border-left-width: 4px;
+  background: rgba(47, 133, 90, 0.04);
+}
+
+.feas-overview__card--recommended:hover {
+  box-shadow: 0 6px 20px rgba(47, 133, 90, 0.15);
+}
+
+.feas-overview__card-grade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.feas-overview__card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.125rem;
+}
+
+.feas-overview__card-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  line-height: 1.3;
+}
+
+.feas-overview__card-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--feas-text);
+  line-height: 1;
+}
+
+.feas-overview__card-roi {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--feas-accent);
+  line-height: 1.2;
+}
+
+.feas-overview__card-timeline {
+  font-size: 0.75rem;
+  color: var(--feas-text-muted);
+  line-height: 1.4;
+}
+
+.feas-overview__card-verdict {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--feas-text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--feas-border);
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ============================================
+   7. Project Detail (.feas-detail)
+   ============================================ */
+.feas-detail {
+  /* inherits .feas-section via HTML */
+}
+
+/* -- Header: grade badge + info -- */
+.feas-detail__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.feas-detail__grade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  text-align: center;
+  gap: 0.125rem;
+}
+
+.feas-detail__grade-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.feas-detail__grade-label {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feas-detail__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.feas-detail__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+
+.feas-detail__summary {
+  font-size: 0.85rem;
+  color: var(--feas-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* -- Subsection -- */
+.feas-detail__subsection {
+  margin-top: 1.75rem;
+}
+
+.feas-detail__subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  padding-bottom: 0.5rem;
+  margin: 0 0 0.875rem;
+  border-bottom: 1px solid var(--feas-border);
+}
+
+/* ============================================
+   7a. Regulatory Review
+   ============================================ */
+.feas-detail__regulatory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.feas-detail__reg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border-left: 3px solid var(--feas-border);
+  transition: background var(--feas-transition);
+}
+
+.feas-detail__reg-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Status-colored left borders */
+.feas-detail__reg-item[data-status="ok"],
+.feas-detail__reg-item--ok {
+  border-left-color: #2F855A;
+}
+
+.feas-detail__reg-item[data-status="warn"],
+.feas-detail__reg-item--warn {
+  border-left-color: #C05621;
+}
+
+.feas-detail__reg-item[data-status="fail"],
+.feas-detail__reg-item--fail {
+  border-left-color: #C53030;
+}
+
+.feas-detail__reg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  margin-top: 0.05rem;
+}
+
+.feas-detail__reg-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.feas-detail__reg-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--feas-text);
+  flex: 1;
+  min-width: 0;
+}
+
+.feas-detail__reg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.feas-detail__reg-badge--ok {
+  background: rgba(47, 133, 90, 0.15);
+  color: #2a8f6e;
+}
+
+.feas-detail__reg-badge--warn {
+  background: rgba(192, 86, 33, 0.15);
+  color: #b87d20;
+}
+
+.feas-detail__reg-badge--fail {
+  background: rgba(197, 48, 48, 0.15);
+  color: #c04040;
+}
+
+.feas-detail__reg-detail {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--feas-text-muted);
+  margin-top: 0.35rem;
+}
+
+/* ============================================
+   7b. Financial Analysis
+   ============================================ */
+.feas-detail__financials {
+  margin-top: 0.5rem;
+}
+
+.feas-detail__fin-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+}
+
+.feas-detail__fin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 0.75rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border: 1px solid var(--feas-border);
+  gap: 0.25rem;
+}
+
+.feas-detail__fin-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--feas-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.feas-detail__fin-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--feas-text);
+  line-height: 1.2;
+}
+
+.feas-detail__fin-note {
+  font-size: 0.6875rem;
+  color: var(--feas-text-muted);
+  opacity: 0.7;
+  line-height: 1.4;
+}
+
+.feas-detail__fin-highlight {
+  background: linear-gradient(135deg,
+    var(--feas-accent),
+    color-mix(in srgb, var(--feas-accent) 70%, #3DB390));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.feas-detail__fin-highlight .feas-detail__fin-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.feas-detail__fin-highlight .feas-detail__fin-value {
+  font-size: 1.375rem;
+  color: #fff;
+}
+
+.feas-detail__fin-highlight .feas-detail__fin-note {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   7c. Timeline
+   ============================================ */
+.feas-detail__timeline {
+  margin-top: 0.5rem;
+}
+
+.feas-detail__timeline-bar {
+  display: flex;
+  width: 100%;
+  border-radius: calc(var(--feas-radius) - 2px);
+  overflow: hidden;
+  min-height: 3.5rem;
+}
+
+.feas-detail__timeline-phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+  min-width: 0;
+  color: #fff;
+  position: relative;
+  gap: 0.125rem;
+}
+
+/* Phase colors (spec-defined) */
+.feas-detail__timeline-phase:nth-child(1) {
+  background: #6B46C1; /* 인허가 — purple */
+}
+
+.feas-detail__timeline-phase:nth-child(2) {
+  background: #2B6CB0; /* 설계 — blue */
+}
+
+.feas-detail__timeline-phase:nth-child(3) {
+  background: #2F855A; /* 착공/시공 — green */
+}
+
+.feas-detail__timeline-phase:nth-child(4) {
+  background: #C05621; /* 분양/입주/준공 — orange */
+}
+
+/* Fallback colors for 5+ phases */
+.feas-detail__timeline-phase:nth-child(5) {
+  background: #9B2C2C;
+}
+
+.feas-detail__timeline-phase:nth-child(6) {
+  background: #5A67D8;
+}
+
+.feas-detail__phase-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.feas-detail__phase-duration {
+  font-size: 0.625rem;
+  opacity: 0.85;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ============================================
+   7d. Risks
+   ============================================ */
+.feas-detail__risks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.feas-detail__risk-item {
+  padding: 0.85rem 1rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border-left: 4px solid var(--feas-border);
+}
+
+.feas-detail__risk-item--high {
+  border-left-color: #C53030;
+}
+
+.feas-detail__risk-item--medium {
+  border-left-color: #C05621;
+}
+
+.feas-detail__risk-item--low {
+  border-left-color: #2F855A;
+}
+
+/* data-attribute selectors for JS convenience */
+.feas-detail__risk-item[data-level="high"] {
+  border-left-color: #C53030;
+}
+
+.feas-detail__risk-item[data-level="medium"] {
+  border-left-color: #C05621;
+}
+
+.feas-detail__risk-item[data-level="low"] {
+  border-left-color: #2F855A;
+}
+
+.feas-detail__risk-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.175rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-bottom: 0.375rem;
+}
+
+/* Risk level pill colors via parent */
+.feas-detail__risk-item--high .feas-detail__risk-level,
+.feas-detail__risk-item[data-level="high"] .feas-detail__risk-level {
+  background: rgba(197, 48, 48, 0.12);
+  color: #C53030;
+}
+
+.feas-detail__risk-item--medium .feas-detail__risk-level,
+.feas-detail__risk-item[data-level="medium"] .feas-detail__risk-level {
+  background: rgba(192, 86, 33, 0.12);
+  color: #C05621;
+}
+
+.feas-detail__risk-item--low .feas-detail__risk-level,
+.feas-detail__risk-item[data-level="low"] .feas-detail__risk-level {
+  background: rgba(47, 133, 90, 0.12);
+  color: #2F855A;
+}
+
+.feas-detail__risk-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  margin: 0.125rem 0 0.25rem;
+  line-height: 1.4;
+}
+
+.feas-detail__risk-detail {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--feas-text-muted);
+  margin: 0;
+}
+
+/* ============================================
+   7e. SWOT (Strengths / Weaknesses)
+   ============================================ */
+.feas-detail__swot {
+  display: flex;
+  gap: 1rem;
+}
+
+.feas-detail__strengths,
+.feas-detail__weaknesses {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.feas-detail__sw-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--feas-text);
+}
+
+/* Strengths: green tint with checkmark */
+.feas-detail__strengths .feas-detail__sw-item {
+  background: rgba(47, 133, 90, 0.06);
+  border: 1px solid rgba(47, 133, 90, 0.12);
+}
+
+.feas-detail__strengths .feas-detail__sw-item::before {
+  content: "\2713";
+  color: #2F855A;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Weaknesses: red tint with cross */
+.feas-detail__weaknesses .feas-detail__sw-item {
+  background: rgba(197, 48, 48, 0.06);
+  border: 1px solid rgba(197, 48, 48, 0.12);
+}
+
+.feas-detail__weaknesses .feas-detail__sw-item::before {
+  content: "\2717";
+  color: #C53030;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   7f. Verdict
+   ============================================ */
+.feas-detail__verdict {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: rgba(49, 130, 206, 0.04);
+  border-left: 4px solid var(--feas-accent);
+  border-radius: 0 calc(var(--feas-radius) - 2px) calc(var(--feas-radius) - 2px) 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--feas-text);
+  line-height: 1.6;
+}
+
+/* ============================================
+   8. Comparison Matrix (.feas-matrix)
+   ============================================ */
+.feas-matrix {
+  /* inherits .feas-section via HTML */
+}
+
+.feas-matrix__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: calc(var(--feas-radius) - 2px);
+  margin-top: 0.5rem;
+}
+
+/* Uses .feas-table for the actual table */
+
+/* ============================================
+   9. Recommendation (.feas-recommendation)
+   ============================================ */
+.feas-recommendation {
+  /* inherits .feas-section via HTML */
+}
+
+.feas-recommendation__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.feas-recommendation__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border: 1px solid var(--feas-border);
+  transition: box-shadow var(--feas-transition);
+}
+
+.feas-recommendation__item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.feas-recommendation__rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Rank 1 = Gold */
+.feas-recommendation__item:nth-child(1) .feas-recommendation__rank {
+  background: linear-gradient(135deg, #D4A017, #F0C040);
+  box-shadow: 0 2px 8px rgba(212, 160, 23, 0.3);
+}
+
+.feas-recommendation__item:nth-child(1) {
+  border-left: 3px solid #D4A017;
+}
+
+/* Rank 2 = Silver */
+.feas-recommendation__item:nth-child(2) .feas-recommendation__rank {
+  background: linear-gradient(135deg, #8E9AAF, #B8C4D4);
+  box-shadow: 0 2px 8px rgba(142, 154, 175, 0.3);
+}
+
+.feas-recommendation__item:nth-child(2) {
+  border-left: 3px solid #8E9AAF;
+}
+
+/* Rank 3 = Bronze */
+.feas-recommendation__item:nth-child(3) .feas-recommendation__rank {
+  background: linear-gradient(135deg, #B87333, #D4956A);
+  box-shadow: 0 2px 8px rgba(184, 115, 51, 0.3);
+}
+
+.feas-recommendation__item:nth-child(3) {
+  border-left: 3px solid #B87333;
+}
+
+/* Rank 4+ = Neutral */
+.feas-recommendation__item:nth-child(n+4) .feas-recommendation__rank {
+  background: var(--feas-text-muted);
+}
+
+.feas-recommendation__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--feas-text);
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+.feas-recommendation__reason {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--feas-text-muted);
+}
+
+.feas-recommendation__summary {
+  padding: 1.25rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border: 1px solid var(--feas-border);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--feas-text);
+  margin: 0;
+}
+
+/* ============================================
+   10. Disclaimer (.feas-disclaimer)
+   ============================================ */
+.feas-disclaimer {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.feas-disclaimer__box {
+  padding: 1.25rem 1.5rem;
+  background: var(--feas-bg);
+  border-radius: calc(var(--feas-radius) - 2px);
+  border: 2px dashed var(--feas-border);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--feas-text-muted);
+}
+
+/* ============================================
+   11. Floating Toolbar (.feas-page__toolbar)
+   ============================================ */
+.feas-page__toolbar {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 40;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--feas-card);
+  border-radius: var(--feas-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--feas-border);
+}
+
+.feas-toolbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: calc(var(--feas-radius) - 4px);
+  color: var(--feas-text);
+  background: var(--feas-bg);
+  border: 1px solid var(--feas-border);
+  cursor: pointer;
+  transition: background var(--feas-transition),
+              color var(--feas-transition),
+              border-color var(--feas-transition);
+}
+
+.feas-toolbar__btn:hover {
+  background: var(--feas-accent);
+  color: #fff;
+  border-color: var(--feas-accent);
+}
+
+.feas-toolbar__btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   12. Grade Badge Colors
+   Applied via data-grade attribute on card/detail
+   ============================================ */
+
+/* Grade S — Purple */
+[data-grade="S"] .feas-overview__card-grade,
+[data-grade="S"] .feas-detail__grade,
+.feas-detail__grade-value[data-grade="S"] {
+  background: #6B46C1;
+}
+
+/* Grade A — Green */
+[data-grade="A"] .feas-overview__card-grade,
+[data-grade="A"] .feas-detail__grade,
+.feas-detail__grade-value[data-grade="A"] {
+  background: #2F855A;
+}
+
+/* Grade B — Blue */
+[data-grade="B"] .feas-overview__card-grade,
+[data-grade="B"] .feas-detail__grade,
+.feas-detail__grade-value[data-grade="B"] {
+  background: #2B6CB0;
+}
+
+/* Grade C — Orange */
+[data-grade="C"] .feas-overview__card-grade,
+[data-grade="C"] .feas-detail__grade,
+.feas-detail__grade-value[data-grade="C"] {
+  background: #C05621;
+}
+
+/* Grade D — Red */
+[data-grade="D"] .feas-overview__card-grade,
+[data-grade="D"] .feas-detail__grade,
+.feas-detail__grade-value[data-grade="D"] {
+  background: #C53030;
+}
+
+/* ============================================
+   13. Responsive — Tablet (max-width: 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  .feas-overview__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feas-header__meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feas-detail__fin-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .feas-detail__swot {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   14. Responsive — Mobile (max-width: 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  .feas-container {
+    padding: 1rem 1rem 4.5rem;
+    gap: 1rem;
+  }
+
+  /* Header */
+  .feas-header {
+    padding: 1.25rem;
+  }
+
+  .feas-header__title {
+    font-size: 1.25rem;
+  }
+
+  .feas-header__meta {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section */
+  .feas-section {
+    padding: 1.25rem;
+  }
+
+  /* Overview grid */
+  .feas-overview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Detail header: stack vertically */
+  .feas-detail__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .feas-detail__summary {
+    text-align: center;
+  }
+
+  /* Financial grid */
+  .feas-detail__fin-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Regulatory items: stack vertically */
+  .feas-detail__reg-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* SWOT */
+  .feas-detail__swot {
+    flex-direction: column;
+  }
+
+  /* Tables: horizontal scroll handled by wrapper */
+  .feas-table {
+    font-size: 0.75rem;
+  }
+
+  .feas-table thead th,
+  .feas-table tbody td,
+  .feas-table tfoot td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  /* Timeline wraps */
+  .feas-detail__timeline-bar {
+    flex-wrap: wrap;
+  }
+
+  .feas-detail__timeline-phase {
+    min-width: 30%;
+    flex: 1 1 30%;
+  }
+
+  /* Recommendation items */
+  .feas-recommendation__item {
+    padding: 0.85rem 1rem;
+  }
+
+  /* Toolbar — full width at bottom */
+  .feas-page__toolbar {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    justify-content: center;
+  }
+}
+
+/* ============================================
+   15. Print Styles (@media print)
+   ============================================ */
+@media print {
+  /* -- Hide non-print elements ------------- */
+  .navbar,
+  .footer,
+  .feas-page__toolbar,
+  .navbar__mobile {
+    display: none !important;
+  }
+
+  /* -- Page setup --------------------------- */
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  /* -- Body --------------------------------- */
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Container ----------------------------- */
+  .feas-container {
+    max-width: 100%;
+    padding: 0;
+    gap: 0.75rem;
+  }
+
+  /* -- Remove shadows, flatten to white ------ */
+  .feas-header,
+  .feas-section,
+  .feas-detail,
+  .feas-parcels,
+  .feas-overview,
+  .feas-matrix,
+  .feas-recommendation {
+    box-shadow: none !important;
+    background: #fff !important;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feas-header {
+    border-top: 4px solid #4A90D9;
+  }
+
+  /* -- Page breaks before each detail ------- */
+  .feas-detail {
+    page-break-before: always;
+  }
+
+  .feas-detail:first-of-type {
+    page-break-before: auto;
+  }
+
+  /* -- Avoid breaking inside cards ---------- */
+  .feas-overview__card,
+  .feas-detail__reg-item,
+  .feas-detail__fin-card,
+  .feas-detail__risk-item,
+  .feas-detail__sw-item,
+  .feas-detail__header,
+  .feas-detail__verdict,
+  .feas-recommendation__item,
+  .feas-header__meta-item {
+    page-break-inside: avoid;
+  }
+
+  .feas-table {
+    page-break-inside: avoid;
+  }
+
+  /* -- Table: no horizontal scroll ---------- */
+  .feas-parcels__table-wrap,
+  .feas-matrix__table-wrap {
+    overflow-x: visible;
+  }
+
+  /* -- Typography for print ----------------- */
+  .feas-header__title {
+    font-size: 14pt;
+    color: #111;
+  }
+
+  .feas-header__subtitle {
+    font-size: 8pt;
+    color: #555;
+  }
+
+  .feas-section__title {
+    font-size: 11pt;
+    color: #111;
+    border-left-color: #4A90D9;
+  }
+
+  .feas-section__desc {
+    font-size: 8pt;
+  }
+
+  .feas-detail__name {
+    font-size: 11pt;
+    color: #111;
+  }
+
+  .feas-detail__subtitle {
+    font-size: 10pt;
+    color: #111;
+  }
+
+  .feas-table {
+    font-size: 8pt;
+  }
+
+  .feas-table thead th {
+    background: #e8ecf1 !important;
+    color: #333 !important;
+    font-size: 7pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-table tbody td {
+    border-bottom-color: #ddd;
+  }
+
+  .feas-table tfoot td {
+    background: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Disclaimer --------------------------- */
+  .feas-disclaimer {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .feas-disclaimer__box {
+    font-size: 7pt;
+    border-style: solid;
+    border-color: #ccc;
+    background: #fafafa !important;
+  }
+
+  /* -- Grade badges: exact print colors ----- */
+  .feas-overview__card-grade,
+  .feas-detail__grade,
+  .feas-detail__grade-value {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-grade="S"] .feas-overview__card-grade,
+  [data-grade="S"] .feas-detail__grade,
+  .feas-detail__grade-value[data-grade="S"] {
+    background: #6B46C1 !important;
+  }
+
+  [data-grade="A"] .feas-overview__card-grade,
+  [data-grade="A"] .feas-detail__grade,
+  .feas-detail__grade-value[data-grade="A"] {
+    background: #2F855A !important;
+  }
+
+  [data-grade="B"] .feas-overview__card-grade,
+  [data-grade="B"] .feas-detail__grade,
+  .feas-detail__grade-value[data-grade="B"] {
+    background: #2B6CB0 !important;
+  }
+
+  [data-grade="C"] .feas-overview__card-grade,
+  [data-grade="C"] .feas-detail__grade,
+  .feas-detail__grade-value[data-grade="C"] {
+    background: #C05621 !important;
+  }
+
+  [data-grade="D"] .feas-overview__card-grade,
+  [data-grade="D"] .feas-detail__grade,
+  .feas-detail__grade-value[data-grade="D"] {
+    background: #C53030 !important;
+  }
+
+  /* -- Regulatory badges: exact print ------- */
+  .feas-detail__reg-badge--ok {
+    background: #e6f5ef !important;
+    color: #1a7a55 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__reg-badge--warn {
+    background: #fef3e0 !important;
+    color: #9a6a10 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__reg-badge--fail {
+    background: #fde8e8 !important;
+    color: #a03030 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Regulatory borders: exact print ------ */
+  .feas-detail__reg-item[data-status="ok"],
+  .feas-detail__reg-item--ok {
+    border-left-color: #2F855A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__reg-item[data-status="warn"],
+  .feas-detail__reg-item--warn {
+    border-left-color: #C05621 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__reg-item[data-status="fail"],
+  .feas-detail__reg-item--fail {
+    border-left-color: #C53030 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Risk borders: exact print ------------ */
+  .feas-detail__risk-item--high,
+  .feas-detail__risk-item[data-level="high"] {
+    border-left-color: #C53030 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__risk-item--medium,
+  .feas-detail__risk-item[data-level="medium"] {
+    border-left-color: #C05621 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__risk-item--low,
+  .feas-detail__risk-item[data-level="low"] {
+    border-left-color: #2F855A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__risk-level {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- SWOT: exact print -------------------- */
+  .feas-detail__strengths .feas-detail__sw-item {
+    background: #e6f5ef !important;
+    border-color: #bbf7d0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__weaknesses .feas-detail__sw-item {
+    background: #fde8e8 !important;
+    border-color: #fecaca !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Verdict: exact print ----------------- */
+  .feas-detail__verdict {
+    border-left-color: #4A90D9 !important;
+    background: #f0f6ff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Financial highlight: exact print ----- */
+  .feas-detail__fin-highlight {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border-radius: 4px;
+  }
+
+  /* -- Recommended card: exact print -------- */
+  .feas-overview__card--recommended {
+    border-color: #2F855A !important;
+    background: #e6f5ef !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Recommendation rank badges ----------- */
+  .feas-recommendation__item:nth-child(1) .feas-recommendation__rank,
+  .feas-recommendation__item:nth-child(2) .feas-recommendation__rank,
+  .feas-recommendation__item:nth-child(3) .feas-recommendation__rank {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Timeline phases: exact print --------- */
+  .feas-detail__timeline-bar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__timeline-phase {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .feas-detail__timeline-phase:nth-child(1) {
+    background: #6B46C1 !important;
+  }
+
+  .feas-detail__timeline-phase:nth-child(2) {
+    background: #2B6CB0 !important;
+  }
+
+  .feas-detail__timeline-phase:nth-child(3) {
+    background: #2F855A !important;
+  }
+
+  .feas-detail__timeline-phase:nth-child(4) {
+    background: #C05621 !important;
+  }
+
+  /* -- Tinted backgrounds for print --------- */
+  .feas-header__meta-item,
+  .feas-overview__card,
+  .feas-detail__reg-item,
+  .feas-detail__fin-card,
+  .feas-detail__risk-item,
+  .feas-recommendation__item,
+  .feas-recommendation__summary {
+    background: #f9f9f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* -- Grids: keep desktop layout for print - */
+  .feas-header__meta {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .feas-overview__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .feas-detail__fin-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .feas-detail__swot {
+    flex-direction: row;
+  }
+
+  .feas-detail__timeline-bar {
+    flex-wrap: nowrap;
+  }
+
+  /* -- Links: display URL after text -------- */
+  .feas-section a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 7pt;
+    opacity: 0.5;
+    word-break: break-all;
+  }
+
+  .feas-section a[href^="#"]::after,
+  .feas-section a[href^="javascript"]::after {
+    content: "";
+  }
+}
+
+
+/* ============================================
+   PAYWALL OVERLAY (dormant — controlled by FREE_MODE)
+   ============================================ */
+
+.feas-paywall {
+  position: relative;
+}
+
+.feas-paywall--locked .feas-paywall__content {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.feas-paywall__overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.feas-paywall--locked .feas-paywall__overlay {
+  display: flex;
+}
+
+.feas-paywall__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.feas-paywall__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text, #1a202c);
+  margin-bottom: 0.5rem;
+}
+
+.feas-paywall__desc {
+  font-size: 0.88rem;
+  color: var(--text-muted, #718096);
+  margin-bottom: 1.25rem;
+  max-width: 320px;
+}
+
+.feas-paywall__btn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent, #3182ce);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.feas-paywall__btn:hover {
+  background: #2b6cb0;
+}
+
+@media print {
+  .feas-paywall__overlay {
+    display: none !important;
+  }
+  .feas-paywall--locked .feas-paywall__content {
+    filter: none;
+    pointer-events: auto;
+  }
+}
